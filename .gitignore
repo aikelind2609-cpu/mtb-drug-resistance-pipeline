@@ -1,0 +1,12 @@
+data/raw/
+data/counts/
+data/reference/
+data/outgroup/
+results/
+.snakemake/
+logs/
+*.fastq.gz
+*.bam
+*.bai
+*.fasta
+*.gz

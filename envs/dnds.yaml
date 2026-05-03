@@ -1,0 +1,14 @@
+name: tb_dnds
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - r-base=4.3
+  - r-seqinr
+  - bioconductor-biostrings
+  - r-ggplot2
+  - r-dplyr
+  - mafft
+  - python=3.11
+  - biopython

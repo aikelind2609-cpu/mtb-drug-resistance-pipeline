@@ -1,0 +1,56 @@
+samples:
+  - Mtb_Ctrl_24hrs_rep1
+  - Mtb_Ctrl_24hrs_rep2
+  - Mtb_Ctrl_24hrs_rep3
+  - Mtb_CIP_24hrs_rep1
+  - Mtb_CIP_24hrs_rep2
+  - Mtb_CIP_24hrs_rep3
+  - Mtb_INH_24hrs_rep1
+  - Mtb_INH_24hrs_rep2
+  - Mtb_INH_24hrs_rep3
+  - Mtb_EMB_24hrs_rep1
+  - Mtb_EMB_24hrs_rep2
+  - Mtb_EMB_24hrs_rep3
+  - Mtb_STR_24hrs_rep1
+  - Mtb_STR_24hrs_rep2
+  - Mtb_STR_24hrs_rep3
+  - Mtb_RIF_24hrs_rep1
+  - Mtb_RIF_24hrs_rep2
+  - Mtb_RIF_24hrs_rep3
+
+genome_fasta: "data/reference/Mtb_H37Rv.fasta"
+annotation_gff: "data/reference/Mtb_H37Rv.gff"
+star_index: "data/reference/star_index"
+outgroup_cds: "data/outgroup/Mbovis_cds.fasta"
+
+trimmomatic:
+  adapters: "TruSeq3-PE.fa"
+  leading: 3
+  trailing: 3
+  slidingwindow: "4:15"
+  minlen: 36
+
+deseq2:
+  padj_cutoff: 0.05
+  lfc_cutoff: 1.0
+  reference_condition: "sensitive"
+
+wgcna:
+  min_module_size: 10
+  soft_power: 0
+  merge_cut_height: 0.25
+  top_n_variable_genes: 2000
+
+dnds:
+  method: "NG"
+  positive_selection_cutoff: 1.0
+
+threads:
+  fastqc: 2
+  trimmomatic: 8
+  star_index: 16
+  star_align: 16
+  featurecounts: 8
+  deseq2: 4
+  wgcna: 8
+  dnds: 4

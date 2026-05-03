@@ -1,0 +1,40 @@
+executor: slurm
+jobs: 50
+latency-wait: 60
+use-conda: true
+
+default-resources:
+  mem_mb: 16000
+  runtime: 120
+  cpus_per_task: 8
+  slurm_partition: "cpu_student"
+
+set-resources:
+  star_index:
+    mem_mb: 64000
+    runtime: 30
+    cpus_per_task: 16
+  star_align:
+    mem_mb: 64000
+    runtime: 60
+    cpus_per_task: 16
+  wgcna:
+    mem_mb: 64000
+    runtime: 180
+    cpus_per_task: 16
+  deseq2:
+    mem_mb: 32000
+    runtime: 60
+    cpus_per_task: 8
+  featurecounts:
+    mem_mb: 32000
+    runtime: 60
+    cpus_per_task: 16
+  dnds:
+    mem_mb: 16000
+    runtime: 60
+    cpus_per_task: 8
+  report:
+    mem_mb: 16000
+    runtime: 30
+    cpus_per_task: 4

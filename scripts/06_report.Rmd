@@ -1,0 +1,97 @@
+---
+title: "M. tuberculosis Drug Resistance Pipeline Report"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo=FALSE, warning=FALSE, message=FALSE)
+library(knitr)
+```
+
+## 1. Differential Expression (DESeq2)
+
+```{r degs}
+degs <- read.csv(snakemake@input[["degs"]])
+sig  <- degs[!is.na(degs$padj) & degs$padj < 0.05 & abs(degs$log2FoldChange) > 1, ]
+cat("Total DEGs:", nrow(sig), "\n")
+cat("Upregulated:", sum(sig$log2FoldChange > 0), "\n")
+cat("Downregulated:", sum(sig$log2FoldChange < 0), "\n")
+kable(head(sig[order(sig$padj), c("gene_id","log2FoldChange","padj","sig")], 20),
+      caption="Top 20 DEGs")
+```
+
+## 2. Volcano Plot
+
+```{r volcano, fig.cap="Volcano plot"}
+knitr::include_graphics(snakemake@input[["volcano"]])
+```
+
+## 3. PCA Plot
+
+```{r pca, fig.cap="PCA plot"}
+knitr::include_graphics(snakemake@input[["pca"]])
+```
+
+## 4. WGCNA Hub Genes
+
+```{r hubs}
+hubs <- read.csv(snakemake@input[["hub_genes"]])
+cat("Hub genes identified:", nrow(hubs), "\n")
+if (nrow(hubs) > 0) kable(head(hubs[order(-hubs$kME), ], 20), caption="Top hub genes")
+```
+
+## 5. Module-Trait Heatmap
+
+```{r heatmap, fig.cap="Module-trait heatmap"}
+knitr::include_graphics(snakemake@input[["trait_heatmap"]])
+```
+
+## 6. dN/dS Evolutionary Selection
+
+```{r dnds}
+kaks <- read.csv(snakemake@input[["kaks_table"]])
+cand <- read.csv(snakemake@input[["candidates"]])
+cat("Genes analysed for dN/dS:", nrow(kaks), "\n")
+cat("Under positive selection:", nrow(cand), "\n")
+if (nrow(cand) > 0) kable(cand, caption="Positively selected hub genes")
+```
+
+## 7. dN/dS Distribution
+
+```{r dnds_plot, fig.cap="dN/dS distribution"}
+knitr::include_graphics(snakemake@input[["selection_plot"]])
+```
+
+## 8. KEGG Enrichment
+
+```{r kegg}
+kegg_file <- snakemake@input[["kegg_results"]]
+kegg <- tryCatch(read.csv(kegg_file), error=function(e) data.frame())
+if (nrow(kegg) > 0) {
+  kable(head(kegg, 15), caption="Top KEGG pathways")
+} else {
+  cat("No KEGG pathways enriched or no candidates passed triple filter.")
+}
+```
+
+## 9. GO Enrichment
+
+```{r go}
+go_file <- snakemake@input[["go_results"]]
+go <- tryCatch(read.csv(go_file), error=function(e) data.frame())
+if (nrow(go) > 0) {
+  kable(head(go, 15), caption="Top GO terms")
+} else {
+  cat("No GO terms enriched or no candidates passed triple filter.")
+}
+```
+
+## 10. Summary
+
+```{r summary}
+cat("Pipeline complete.\n")
+cat("DEGs found:", nrow(sig), "\n")
+cat("Hub genes:", nrow(hubs), "\n")
+cat("Positively selected candidates:", nrow(cand), "\n")
+```

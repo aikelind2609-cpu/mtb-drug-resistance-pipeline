@@ -1,0 +1,10 @@
+name: tb_qc
+channels:
+  - bioconda
+  - conda-forge
+  - defaults
+dependencies:
+  - fastqc=0.12.1
+  - trimmomatic=0.39
+  - multiqc=1.21
+  - sra-tools=3.0.7
